@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Entorno (NUNCA subir secretos)
+.env
+backend/.env
+frontend/.env
+
+# Node / Frontend
+node_modules/
+dist/
+.vite/
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

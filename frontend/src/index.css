@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* ===== Tema CaféControl: identidad moderna de cafetería ===== */
+@theme {
+  /* Marrones del café */
+  --color-espresso: #2e2018;   /* texto oscuro / header */
+  --color-cafe: #7b4b2a;       /* marrón principal */
+  --color-cafe-claro: #a9744f; /* hover / acentos */
+  --color-latte: #c8a27c;
+  --color-crema: #f7f1e8;      /* fondo */
+  --color-espuma: #fffdf9;     /* superficies */
+
+  /* Estados con significado */
+  --color-bien: #2f9e44;       /* verde: ganancia / ok */
+  --color-mal: #e03131;        /* rojo: pérdida / sin */
+  --color-atencion: #d9870a;   /* amarillo: atención */
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--color-espresso);
+  /* Fondo cálido con un degradado muy sutil */
+  background-color: #f7f1e8;
+  background-image:
+    radial-gradient(1200px 600px at 100% -10%, rgba(168, 116, 79, 0.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(123, 75, 42, 0.08), transparent 55%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* ===== Botones ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.9rem;
+  padding: 0.8rem 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.06s ease, box-shadow 0.2s ease, filter 0.15s ease;
+  box-shadow: 0 6px 16px -8px rgba(46, 32, 24, 0.5);
+}
+.btn:active { transform: translateY(1px) scale(0.99); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+
+.btn-primary { background: linear-gradient(135deg, #7b4b2a, #a9744f); }
+.btn-ok { background: linear-gradient(135deg, #2f9e44, #37b24d); }
+.btn-peligro { background: linear-gradient(135deg, #e03131, #f03e3e); }
+.btn-primary:hover, .btn-ok:hover, .btn-peligro:hover { filter: brightness(1.06); }
+
+/* ===== Tarjetas ===== */
+.card {
+  background: var(--color-espuma);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 2px rgba(46, 32, 24, 0.04), 0 12px 30px -18px rgba(46, 32, 24, 0.35);
+  border: 1px solid rgba(123, 75, 42, 0.07);
+}
+
+/* ===== Inputs ===== */
+.input {
+  width: 100%;
+  border: 2px solid rgba(123, 75, 42, 0.15);
+  background: #fff;
+  border-radius: 0.85rem;
+  padding: 0.7rem 1rem;
+  font-size: 1.05rem;
+  font-family: var(--font-sans);
+  color: var(--color-espresso);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--color-cafe-claro);
+  box-shadow: 0 0 0 4px rgba(168, 116, 79, 0.15);
+}
+
+/* Animación de entrada suave para vistas/tarjetas */
+@keyframes subir {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animar { animation: subir 0.35s ease both; }
+
+/* Tarjetas y tablas con transición suave al aparecer */
+.card { transition: box-shadow 0.2s ease, transform 0.15s ease; }
+
+/* Modal overlay fade-in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.fixed.inset-0 { animation: fadeIn 0.15s ease both; }
+.fixed.inset-0 > div:not(.absolute) {
+  animation: slideUp 0.2s ease both;
+}
+
+/* Spinner para estados de carga */
+@keyframes spin { to { transform: rotate(360deg); } }
+.animate-spin { animation: spin 0.7s linear infinite; }
+
+/* Filas de tabla con transición suave en hover */
+tbody tr { transition: background-color 0.12s ease; }
+tbody tr:hover { background-color: rgba(123, 75, 42, 0.04); }
+
+/* Scrollbar discreto */
+* { scrollbar-width: thin; scrollbar-color: rgba(123,75,42,0.3) transparent; }
